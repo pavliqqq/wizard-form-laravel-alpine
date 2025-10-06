@@ -68,31 +68,25 @@ cd path\to\your\project
 mysql -u root -p wizardForm < dump.sql
 ```
 
-### 5. Make migrations
-
-```bash
-php artisan migrate:fresh
-```
-
-### 6. Seed the database
+### 5. Seed the database
 
 ```bash
 php artisan db:seed
 ```
 
-### 7. Create the storage symbolic link
+### 6. Create the storage symbolic link
 
 ```bash
 php artisan storage:link
 ```
 
-### 8. Copy default-image
+### 7. Copy default-image
 
 ```bash
 php artisan app:default-image
 ```
 
-### 9. Start Local Server
+### 8. Start Local Server
 
 ```bash
 php artisan serve
