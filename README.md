@@ -1,49 +1,40 @@
-# Wizard Form (Laravel Project)
+# Wizard Form (Laravel-Alpine Project)
 
 ## 🧰 Requirements
 
 - PHP 8.0 or higher
 - MySQL or MariaDB
-- Node.js 22.13 and npm 10.9
-- Git (optional)
+- Node.js 22.13+ and npm 10.9+
 - Composer 2.8 or higher
-- Webpack (via Laravel Mix)
 
 ## ⚙️ Installation
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/pavliqqq/wizard-form-laravel-vue.git
-cd wizard-form-laravel-vue
-```
-
-### 2. Install Dependencies
+### 1. Install Dependencies
 
 ```bash
 composer install
 ```
 
-### 3. Environment Setup
+### 2. Environment Setup
 
 ```bash
 cp .env.example .env
 ```
 
-Edit the .env file to configure your environment variables (database, app key, etc.):
+Edit the .env file to configure your environment variables (database, app key, sessions, etc.):
 
 ```bash
 php artisan key:generate
 ```
 
-### 4. Install JS dependencies
+### 3. Install JS dependencies
 
 ```bash
 npm install
 npm run dev
 ```
 
-### 5. Database Setup
+### 4. Database Setup
 
 1. Connect to MySQL server:
 
@@ -63,53 +54,45 @@ CREATE DATABASE wizardForm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 exit
 ```
 
-4. Run the import command (for PowerShell):
+4. Open your command prompt (cmd).
 
-```bash
-Get-Content .\database\dump.sql | mysql -u root -p wizardForm
-```
-
-If the above command didn’t work, follow these steps:
-
-5. Open your command prompt (cmd).
-
-6. Navigate to the project directory, for example:
+5. Navigate to the project directory, for example:
 
 ```bash
 cd path\to\your\project
 ```
 
-7. Run the import command:
+6. Run the import command:
 
 ```bash
-mysql -u root -p wizardForm < database/dump.sql
+mysql -u root -p wizardForm < dump.sql
 ```
 
-### 6. Make migrations
+### 5. Make migrations
 
 ```bash
 php artisan migrate:fresh
 ```
 
-### 7. Seed the database
+### 6. Seed the database
 
 ```bash
 php artisan db:seed
 ```
 
-### 8. Create the storage symbolic link
+### 7. Create the storage symbolic link
 
 ```bash
 php artisan storage:link
 ```
 
-### 9. Copy default-image
+### 8. Copy default-image
 
 ```bash
 php artisan app:default-image
 ```
 
-### 10. Start Local Server
+### 9. Start Local Server
 
 ```bash
 php artisan serve
@@ -122,4 +105,4 @@ The database contains a default admin user seeded
 with email: admin@gmail.com and password: 12345.
 
 You can access the admin login page at:
-http://localhost:8000/admin/login
+http://localhost:8000/login

@@ -1,32 +1,20 @@
-import { defineStore } from "pinia";
-import { ref } from "vue";
+document.addEventListener('alpine:init', () => {
+    Alpine.store('adminStore',  {
+            isAdmin: Alpine.$persist(false),
 
-export const useAdminStore = defineStore(
-    "admin",
-    () => {
-        const isAdmin = ref();
+            async checkUser() {
+                try {
+                    await axios.get("/sanctum/csrf-cookie");
 
-        async function checkUser() {
-            try {
-                await axios.get("/sanctum/csrf-cookie");
+                    const res = await axios.get("/api/me");
 
-                const res = await axios.get("/api/me");
-                isAdmin.value = res.data.role === "admin";
-            } catch (e) {
-                console.error("Failed to load user info", e);
+                    this.isAdmin = res.data.role === "admin";
+                } catch (e) {
+                    console.error("Failed to load user info ", e);
+                }
+            },
+            reset() {
+                this.isAdmin = false;
             }
-        }
-
-        function reset() {
-            isAdmin.value = false;
-        }
-
-        return { isAdmin, checkUser, reset };
-    },
-    {
-        persist: {
-            storage: sessionStorage,
-            paths: ["isAdmin"],
-        },
-    },
-);
+    });
+});

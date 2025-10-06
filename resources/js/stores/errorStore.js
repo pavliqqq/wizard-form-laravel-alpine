@@ -1,21 +1,18 @@
-import { defineStore } from "pinia";
-import { reactive } from "vue";
+document.addEventListener('alpine:init', () => {
+    Alpine.store('errorStore',  {
+        errors: Alpine.$persist({}),
 
-export const useErrorStore = defineStore("error", () => {
-    const errors = reactive({});
+        clearErrors () {
+            Object.keys(this.errors).forEach((key) => {
+                delete this.errors[key];
+            });
+        },
 
-    function clearErrors() {
-        Object.keys(errors).forEach((key) => {
-            delete errors[key];
-        });
-    }
-
-    function showErrors(newErrors) {
-        clearErrors();
-        for (const [key, message] of Object.entries(newErrors)) {
-            errors[key] = message[0];
+        showErrors (newErrors) {
+            this.clearErrors();
+            for (const [key, message] of Object.entries(newErrors)) {
+                this.errors[key] = message[0];
+            }
         }
-    }
-
-    return { errors, clearErrors, showErrors };
+    });
 });

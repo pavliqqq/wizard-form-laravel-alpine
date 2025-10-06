@@ -1,16 +1,25 @@
 import "./bootstrap.js";
-import { createApp } from "vue";
-import { createPinia } from "pinia";
-import router from "./router.js";
-import App from "./components/App.vue";
-import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
+import Alpine from 'alpinejs';
+import persist from '@alpinejs/persist';
 
-const pinia = createPinia();
-pinia.use(piniaPluginPersistedstate);
+window.Alpine = Alpine;
 
-const app = createApp(App);
+Alpine.plugin(persist);
+Alpine.start();
 
-app.use(pinia);
-app.use(router);
-
-app.mount("#app");
+import './stores/adminStore.js'
+import './stores/errorStore.js'
+import './components/Map/map.js'
+import './components/Admin/adminLogin.js'
+import './components/Admin/logoutButton.js'
+import './components/UI/Form/countryPhoneInput.js'
+import './components/UI/Form/baseError.js'
+import './components/UI/Form/baseInput.js';
+import './components/UI/Form/baseTextArea.js';
+import './components/UI/Form/baseFileInput.js';
+import './components/Form/memberForm.js';
+import './components/Form/Pages/firstStep.js';
+import './components/Form/Pages/secondStep.js';
+import './components/Form/Pages/thirdStep.js';
+import './components/AllMembers/membersTable.js';
+import './components/UI/Form/baseTableRowEdit.js';
